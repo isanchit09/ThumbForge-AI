@@ -1,0 +1,30 @@
+{
+  "name": "thumbforge-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ThumbForge AI — AI YouTube thumbnail generator (MERN + Gemini)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "build": "npm run build --workspace client",
+    "test": "npm test --workspace server",
+    "lint": "eslint .",
+    "start": "npm run start --workspace server",
+    "smoke": "npm run smoke --workspace server",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0"
+  }
+}

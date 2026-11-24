@@ -1,4 +1,4 @@
-# Logs
+﻿# Logs
 logs
 *.log
 npm-debug.log*
@@ -155,3 +155,11 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# ThumbForge AI local & generated files
+server/storage/
+server/.data/
+.logs/
+.freebuff/
+.DS_Store
+Thumbs.db

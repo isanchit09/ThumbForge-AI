@@ -1,0 +1,47 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - '4000:4000'
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      MONGODB_URI: mongodb://mongo:27017/thumbforge
+      TRUST_PROXY: 'false'
+      # Behind HTTPS set COOKIE_SECURE=true and COOKIE_SAME_SITE=none if the
+      # frontend is served from a different site.
+      COOKIE_SECURE: 'false'
+      COOKIE_SAME_SITE: lax
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:4000}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in a .env file or your shell}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY in a .env file or your shell}
+      GEMINI_IMAGE_MODEL: ${GEMINI_IMAGE_MODEL:-gemini-nano-banana-2.1}
+      GEMINI_IMAGE_SIZE: ${GEMINI_IMAGE_SIZE:-1K}
+      GENERATE_MAX_PER_WINDOW: ${GENERATE_MAX_PER_WINDOW:-10}
+      GENERATE_WINDOW_MINUTES: ${GENERATE_WINDOW_MINUTES:-5}
+      GENERATE_DAILY_LIMIT: ${GENERATE_DAILY_LIMIT:-40}
+      STORAGE_DRIVER: cloudinary
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:?Set CLOUDINARY_CLOUD_NAME}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:?Set CLOUDINARY_API_KEY}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:?Set CLOUDINARY_API_SECRET}
+      CLOUDINARY_FOLDER: ${CLOUDINARY_FOLDER:-thumbforge/thumbnails}
+      CLOUDINARY_DELIVERY: authenticated
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:

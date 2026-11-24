@@ -1,0 +1,67 @@
+services:
+  - type: web
+    name: thumbforge-api
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm ci --no-audit --no-fund
+    startCommand: npm start --workspace server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # MongoDB Atlas connection string (mongodb+srv://...).
+      # Atlas must allowlist this service's outbound IP ranges: Render dashboard ->
+      # service -> Connect -> Outbound.
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      # Exact browser origin allowed to call the API, e.g. https://app.example.com
+      # Comma-separated for extras (preview domains): https://app.example.com,https://x.vercel.app
+      - key: CLIENT_ORIGIN
+        sync: false
+      # Recommended same-site deployment (app.example.com + api.example.com, or Express
+      # serving client/dist): the session cookie stays first-party with SameSite=Lax and
+      # works in every browser.
+      # Only for separate sites (my-app.vercel.app -> thumbforge-api.onrender.com) change
+      # this to "none"; the cookie then becomes third-party and Safari/Chrome/Firefox may
+      # drop it. See "Why cross-site cookies are risky" in README.md.
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: TRUST_PROXY
+        value: 'true'
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_IMAGE_MODEL
+        value: gemini-nano-banana-2.1
+      # Default render size; 1K keeps costs predictable.
+      - key: GEMINI_IMAGE_SIZE
+        value: 1K
+      - key: GEMINI_TIMEOUT_MS
+        value: '120000'
+      # Per-user generation caps (rolling window + daily).
+      - key: GENERATE_MAX_PER_WINDOW
+        value: '10'
+      - key: GENERATE_WINDOW_MINUTES
+        value: '5'
+      - key: GENERATE_DAILY_LIMIT
+        value: '40'
+      - key: MAX_THUMBNAILS_PER_USER
+        value: '200'
+      - key: STORAGE_DRIVER
+        value: cloudinary
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: thumbforge/thumbnails
+      - key: CLOUDINARY_DELIVERY
+        value: authenticated
+      - key: LOG_LEVEL
+        value: info

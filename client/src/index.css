@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #05070d;
+  --color-panel: #0a0f1a;
+  --color-panel-2: #101827;
+  --color-panel-3: #16202f;
+  --color-line: #ffffff14;
+  --color-line-strong: #ffffff29;
+  --color-muted: #94a3b8;
+  --color-muted-2: #c9d4e5;
+  --color-ember: #2563eb;
+  --color-ember-bright: #3b82f6;
+  --color-ember-deep: #1d4ed8;
+  --color-danger: #e5484d;
+  --color-success: #3ecf8e;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: 4%;
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 96%;
+    opacity: 0;
+  }
+}
+
+@keyframes boot {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(360%);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink font-sans text-[15px] text-white antialiased;
+    margin: 0;
+    background-image:
+      radial-gradient(1100px 620px at 82% -12%, rgba(59, 130, 246, 0.18), transparent 62%),
+      radial-gradient(900px 560px at -8% 104%, rgba(34, 211, 238, 0.1), transparent 62%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember-bright);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 10px;
+    border: 2px solid var(--color-ink);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-3xl border border-line bg-gradient-to-b from-panel to-[#070d18] shadow-[0_30px_60px_-34px_rgba(0,0,0,0.9)];
+  }
+
+  .input-base {
+    @apply w-full rounded-xl border border-line bg-black/50 px-3.5 py-2.5 text-sm text-white outline-none transition placeholder:text-white/25 hover:border-line-strong focus:border-ember/60 focus:ring-2 focus:ring-ember/15;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-ember-bright;
+  }
+
+  .chip-pill {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white/5 px-2.5 py-1 text-[11px] font-medium text-muted-2;
+  }
+
+  .icon-btn {
+    @apply grid size-9 shrink-0 place-items-center rounded-[10px] border border-line bg-white/5 text-muted transition hover:border-line-strong hover:bg-white/10 hover:text-white;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-2.5 rounded-xl border border-transparent px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-white/5 hover:text-white;
+  }
+
+  .nav-link-active {
+    @apply border-ember/30 bg-gradient-to-r from-ember/15 to-ember/[0.03] text-white;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-3 z-[100] -translate-y-24 rounded-lg bg-ember px-4 py-2 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, #0f1725 25%, #1a2536 37%, #0f1725 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.6s ease infinite;
+  }
+}
+
+@layer utilities {
+  .animate-rise {
+    animation: rise 0.4s ease both;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.18s ease both;
+  }
+
+  .animate-scan {
+    animation: scan 2.6s linear infinite;
+  }
+
+  .animate-boot {
+    animation: boot 1.3s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
